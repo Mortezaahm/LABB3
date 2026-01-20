@@ -9,6 +9,4 @@ router.post("/", filmsControllers.createFilmController);
 router.put("/:id", filmsControllers.updateFilmController);
 router.delete("/:id", filmsControllers.deleteFilmController);
 
-// for join
-router.get("/categories/:id", filmsControllers.getFilmCategoryController);
 module.exports = router;

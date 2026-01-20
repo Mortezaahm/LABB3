@@ -23,11 +23,12 @@ function getFilmById(filmId) {
   });
 }
 
-function createFilm(filmTitle, releaseYear, categoryId) {
+// filmTitle = VARCHAR, releaseYear= INT, rating= Decimal(4,2), categoryId = INT
+function createFilm(filmTitle, releaseYear, rating, categoryId) {
   return new Promise((resolve, reject) => {
     let sql =
-      "INSERT INTO film (title, release_year, category_id) VALUES (?,?,?)";
-    let params = [filmTitle, releaseYear, categoryId];
+      "INSERT INTO film (title, release_year, rating, category_id) VALUES (?,?,?,?)";
+    let params = [filmTitle, releaseYear, rating, categoryId];
     connectionMySQL.query(sql, params, (err) => {
       if (err) reject(err);
       else resolve();
@@ -58,24 +59,10 @@ function deleteFilm(filmId) {
   });
 }
 
-// Join two tables
-function getFilmCategory(categoryId) {
-  return new Promise((resolve, reject) => {
-    let sql =
-      "SELECT film.title, film.release_year, film.rating, categories.name FROM film JOIN categories ON film.category_id = categories.id WHERE categories.id= ?";
-    let params = [categoryId];
-    connectionMySQL.query(sql, params, (err, rows) => {
-      if (err) reject(err);
-      else resolve(rows);
-    });
-  });
-}
-
 module.exports = {
   getFilms,
   getFilmById,
   createFilm,
   updateFilm,
   deleteFilm,
-  getFilmCategory,
 };

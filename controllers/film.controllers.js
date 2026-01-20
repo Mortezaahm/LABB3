@@ -4,10 +4,8 @@ const {
   createFilm,
   updateFilm,
   deleteFilm,
-  getFilmCategory,
 } = require("../services/film.services");
 
-// controllers
 const getFilmsController = async (req, res) => {
   try {
     const films = await getFilms();
@@ -68,24 +66,10 @@ const deleteFilmController = async (req, res) => {
   }
 };
 
-// for joining two tables
-const getFilmCategoryController = async (req, res) => {
-  const categoryId = req.params.id;
-  try {
-    const filmCategories = await getFilmCategory(categoryId);
-    res.json(filmCategories);
-  } catch (error) {
-    return res.status(404).json({
-      error: error.message,
-    });
-  }
-};
-
 module.exports = {
   getFilmsController,
   getFilmByIdController,
   createFilmController,
   updateFilmController,
   deleteFilmController,
-  getFilmCategoryController, // for join
 };
